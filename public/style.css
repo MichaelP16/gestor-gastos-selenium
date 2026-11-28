@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  --page: #f7f5ff;
+  --surface: #ffffff;
+  --ink: #29263d;
+  --muted: #716e83;
+  --primary: #5b4bdb;
+  --primary-dark: #4938c8;
+  --soft: #f0edff;
+  --border: #e7e4f0;
+  --danger: #c2414b;
+  --danger-dark: #a92f3a;
+  --bar: #8b78ed;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: var(--page); color: var(--ink); }
+header { background: #30275c; color: #fff; padding: 1rem 2rem; }
+header h1 { margin: 0; font-size: 1.5rem; }
+main { max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1rem; }
+.card { background: var(--surface); border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 8px rgba(48, 39, 92, .08); }
+.card h2 { margin: 0 0 1rem; font-size: 1.1rem; }
+form, .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+input, select, button { padding: .55rem .7rem; border: 1px solid var(--border); border-radius: 7px; font-size: 1rem; }
+input, select { background: var(--surface); color: var(--ink); }
+input:focus, select:focus { outline: 2px solid #c4bafa; border-color: var(--primary); }
+button { background: var(--primary); color: #fff; border: none; cursor: pointer; transition: background .15s ease; }
+button:hover { background: var(--primary-dark); }
+button.secondary { background: #77748b; }
+button.secondary:hover { background: #5f5c73; }
+button.danger { background: var(--danger); }
+button.danger:hover { background: var(--danger-dark); }
+#budget { min-width: 200px; }
+#expense-form { align-items: stretch; }
+#description { flex: 1 1 220px; }
+#amount, #expense-date, #category { flex: 1 1 150px; }
+.period-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.period-toolbar > strong { min-width: 150px; text-align: center; }
+.period-toolbar label { margin-left: auto; }
+.category-filter { margin-top: .75rem; }
+table { width: 100%; border-collapse: collapse; margin-top: .75rem; }
+th, td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid var(--border); }
+th { font-weight: 700; }
+td button + button { margin-left: .25rem; }
+.stats, .monthly-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
+.stat { min-width: 0; background: var(--soft); border-radius: 8px; padding: .8rem; }
+.stat span { display: block; font-size: .8rem; color: var(--muted); }
+.stat strong { font-size: 1.3rem; overflow-wrap: anywhere; }
+.over { color: var(--danger); }
+.error { color: var(--danger); min-height: 1.2rem; margin: .25rem 0 0; }
+.empty { color: var(--muted); padding: .75rem 0; }
+.month-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
+.month-totals > div { display: flex; justify-content: space-between; gap: .75rem; align-items: center; background: #f8f7fc; border-radius: 8px; padding: .8rem; }
+.month-totals span { color: var(--muted); }
+.month-totals strong { color: var(--primary); white-space: nowrap; }
+.month-summary { margin: .9rem 0 .75rem; color: var(--primary-dark); }
+.category-breakdown { display: grid; gap: .5rem; }
+.category-row { display: grid; grid-template-columns: 130px minmax(50px, 1fr) auto; gap: .5rem; align-items: center; }
+.category-bar { display: block; height: 10px; overflow: hidden; border-radius: 999px; background: var(--border); }
+.category-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--bar); }
+.category-amount { white-space: nowrap; }
+@media (max-width: 640px) {
+  header { padding: 1rem; }
+  main { margin-top: 1rem; }
+  .card { padding: 1rem; overflow-x: auto; }
+  .stats, .monthly-stats, .month-totals { grid-template-columns: 1fr; }
+  .period-toolbar label { margin-left: 0; }
+  .period-toolbar > strong { flex: 1; }
+  .category-row { grid-template-columns: 105px minmax(30px, 1fr) auto; font-size: .9rem; }
+  th, td { padding: .5rem .35rem; white-space: nowrap; }
+}
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.login-wrap { max-width: 380px; margin: 4rem auto; padding: 0 1rem; }
+.login-wrap form { display: grid; gap: .75rem; }
+.login-wrap label { font-weight: 600; font-size: .9rem; }
+.login-wrap input { width: 100%; }

@@ -1,0 +1,16 @@
+{
+  "name": "gestor-gastos-selenium",
+  "version": "1.0.0",
+  "description": "Gestor de gastos / presupuesto personal",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "selenium": "node selenium/run.js",
+    "selenium:headless": "node selenium/run.js --headless --slow=0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "selenium-webdriver": "^4.25.0"
+  }
+}

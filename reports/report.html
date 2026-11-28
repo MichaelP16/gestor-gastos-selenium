@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte de pruebas automatizadas - Gestor de Gastos</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 2rem; color: #1f2937; background: #f9fafb; }
+  h1 { margin-bottom: .25rem; }
+  .meta { color: #6b7280; margin-bottom: 1rem; }
+  .summary { display: flex; gap: 1rem; margin: 1rem 0 1.5rem; }
+  .card { background: #fff; border-radius: 8px; padding: .75rem 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .card strong { display: block; font-size: 1.8rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { padding: .6rem; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; }
+  img { width: 220px; border: 1px solid #d1d5db; border-radius: 4px; }
+  pre { white-space: pre-wrap; color: #b91c1c; font-size: .8rem; }
+  .badge { padding: .15rem .6rem; border-radius: 999px; font-weight: 700; font-size: .8rem; }
+  .badge.ok { background: #dcfce7; color: #166534; }
+  .badge.bad { background: #fee2e2; color: #991b1b; }
+</style>
+</head>
+<body>
+  <h1>Reporte de pruebas automatizadas</h1>
+  <div class="meta">Gestor de Gastos &middot; Selenium WebDriver (JavaScript) &middot; 27/11/2026, 2:06:26 p. m. &middot; Navegador: chrome 158.0.8127.38</div>
+  <div class="summary">
+    <div class="card"><span>Total</span><strong>15</strong></div>
+    <div class="card"><span>Aprobadas</span><strong style="color:#166534">15</strong></div>
+    <div class="card"><span>Fallidas</span><strong style="color:#991b1b">0</strong></div>
+    <div class="card"><span>Duración</span><strong>70 s</strong></div>
+  </div>
+  <table>
+    <thead><tr><th>ID</th><th>Historia</th><th>Tipo</th><th>Escenario</th><th>Resultado</th><th>Tiempo</th><th>Captura</th></tr></thead>
+    <tbody>
+      <tr class="ok">
+        <td>HU01-T01</td>
+        <td>HU-01 Iniciar sesión</td>
+        <td>Camino feliz</td>
+        <td>Inicio de sesión con credenciales válidas</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>2.1 s</td>
+        <td><a href="screenshots/HU01-T01.png" target="_blank"><img src="screenshots/HU01-T01.png" alt="Captura HU01-T01"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU01-T02</td>
+        <td>HU-01 Iniciar sesión</td>
+        <td>Prueba negativa</td>
+        <td>Contraseña incorrecta muestra error y no da acceso</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>1.9 s</td>
+        <td><a href="screenshots/HU01-T02.png" target="_blank"><img src="screenshots/HU01-T02.png" alt="Captura HU01-T02"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU01-T03</td>
+        <td>HU-01 Iniciar sesión</td>
+        <td>Prueba de límites</td>
+        <td>Usuario de 21 caracteres es rechazado; de 20 caracteres se valida normal</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>3.8 s</td>
+        <td><a href="screenshots/HU01-T03.png" target="_blank"><img src="screenshots/HU01-T03.png" alt="Captura HU01-T03"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU02-T01</td>
+        <td>HU-02 Registrar un gasto</td>
+        <td>Camino feliz</td>
+        <td>Registrar un gasto válido y verlo en la lista</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>5.4 s</td>
+        <td><a href="screenshots/HU02-T01.png" target="_blank"><img src="screenshots/HU02-T01.png" alt="Captura HU02-T01"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU02-T02</td>
+        <td>HU-02 Registrar un gasto</td>
+        <td>Prueba negativa</td>
+        <td>Un gasto que supera el presupuesto es rechazado</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>4.2 s</td>
+        <td><a href="screenshots/HU02-T02.png" target="_blank"><img src="screenshots/HU02-T02.png" alt="Captura HU02-T02"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU02-T03</td>
+        <td>HU-02 Registrar un gasto</td>
+        <td>Prueba de límites</td>
+        <td>Descripción limitada a 40 caracteres y gasto exacto al saldo disponible</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>4.8 s</td>
+        <td><a href="screenshots/HU02-T03.png" target="_blank"><img src="screenshots/HU02-T03.png" alt="Captura HU02-T03"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU03-T01</td>
+        <td>HU-03 Editar un gasto</td>
+        <td>Camino feliz</td>
+        <td>Editar monto y categoría de un gasto</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>7.7 s</td>
+        <td><a href="screenshots/HU03-T01.png" target="_blank"><img src="screenshots/HU03-T01.png" alt="Captura HU03-T01"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU03-T02</td>
+        <td>HU-03 Editar un gasto</td>
+        <td>Prueba negativa</td>
+        <td>Editar un gasto por encima del presupuesto es rechazado</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>3.7 s</td>
+        <td><a href="screenshots/HU03-T02.png" target="_blank"><img src="screenshots/HU03-T02.png" alt="Captura HU03-T02"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU03-T03</td>
+        <td>HU-03 Editar un gasto</td>
+        <td>Prueba de límites</td>
+        <td>El monto mínimo permitido (0.01) se acepta y el 0 no</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>4.2 s</td>
+        <td><a href="screenshots/HU03-T03.png" target="_blank"><img src="screenshots/HU03-T03.png" alt="Captura HU03-T03"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU04-T01</td>
+        <td>HU-04 Eliminar un gasto</td>
+        <td>Camino feliz</td>
+        <td>Eliminar un gasto confirmando el diálogo</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>8.9 s</td>
+        <td><a href="screenshots/HU04-T01.png" target="_blank"><img src="screenshots/HU04-T01.png" alt="Captura HU04-T01"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU04-T02</td>
+        <td>HU-04 Eliminar un gasto</td>
+        <td>Prueba negativa</td>
+        <td>Cancelar el diálogo de confirmación no elimina el gasto</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>3.0 s</td>
+        <td><a href="screenshots/HU04-T02.png" target="_blank"><img src="screenshots/HU04-T02.png" alt="Captura HU04-T02"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU04-T03</td>
+        <td>HU-04 Eliminar un gasto</td>
+        <td>Prueba de límites</td>
+        <td>Eliminar el último gasto deja la lista vacía con su mensaje</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>3.0 s</td>
+        <td><a href="screenshots/HU04-T03.png" target="_blank"><img src="screenshots/HU04-T03.png" alt="Captura HU04-T03"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU05-T01</td>
+        <td>HU-05 Definir el presupuesto mensual</td>
+        <td>Camino feliz</td>
+        <td>Definir un presupuesto y ver el saldo disponible</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>3.2 s</td>
+        <td><a href="screenshots/HU05-T01.png" target="_blank"><img src="screenshots/HU05-T01.png" alt="Captura HU05-T01"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU05-T02</td>
+        <td>HU-05 Definir el presupuesto mensual</td>
+        <td>Prueba negativa</td>
+        <td>No se permite un presupuesto menor que lo ya gastado</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>5.5 s</td>
+        <td><a href="screenshots/HU05-T02.png" target="_blank"><img src="screenshots/HU05-T02.png" alt="Captura HU05-T02"></a></td>
+      </tr>
+      <tr class="ok">
+        <td>HU05-T03</td>
+        <td>HU-05 Definir el presupuesto mensual</td>
+        <td>Prueba de límites</td>
+        <td>Un presupuesto igual a lo gastado se acepta y deja saldo 0</td>
+        <td><span class="badge ok">APROBADO</span></td>
+        <td>3.2 s</td>
+        <td><a href="screenshots/HU05-T03.png" target="_blank"><img src="screenshots/HU05-T03.png" alt="Captura HU05-T03"></a></td>
+      </tr></tbody>
+  </table>
+</body>
+</html>
