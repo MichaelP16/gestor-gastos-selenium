@@ -41,10 +41,10 @@ async function main() {
   const startedAt = Date.now();
   let browser = 'Chrome';
 
-  for (const [index, story] of stories.entries()) {
+  for (const story of stories) {
     console.log(`\n${story.id} - ${story.title}`);
     // Cada historia usa un servidor nuevo (datos vacíos) y un navegador nuevo
-    const server = await startServer(3100 + index);
+    const server = await startServer();
     const driver = await buildDriver();
     try {
       const caps = await driver.getCapabilities();
