@@ -11,6 +11,34 @@ Está construida con Node.js (sin dependencias en la aplicación) e incluye prue
 - Total gastado, saldo disponible y estadísticas del mes.
 - Filtros por categoría, mes y quincena.
 
+## Desarrollo del proyecto
+
+El proyecto se desarrolló como una aplicación web cliente-servidor para registrar gastos personales y compararlos con un presupuesto mensual. El backend usa el módulo HTTP nativo de Node.js, sin dependencias de ejecución, y organiza las rutas en handlers independientes. La interfaz está construida con HTML, CSS y JavaScript, y se comunica con el servidor mediante una API JSON.
+
+Los gastos y presupuestos se guardan en memoria; por lo tanto, se reinician al detener el servidor. La aplicación incluye inicio de sesión, validación de datos, límites de presupuesto, filtros y resúmenes mensuales.
+
+## Estrategia de desarrollo y pruebas
+
+El trabajo se organizó en cinco historias de usuario: iniciar sesión, registrar, editar y eliminar gastos, y definir el presupuesto mensual. Cada historia se valida con tres tipos de escenarios: camino feliz, prueba negativa y prueba de límites.
+
+- `npm test` ejecuta las pruebas de la API con el test runner integrado de Node.js.
+- `npm run selenium` ejecuta los escenarios de interfaz en Chrome visible.
+- `npm run selenium:headless` ejecuta los mismos escenarios sin mostrar el navegador.
+
+Cada historia de Selenium se ejecuta con un servidor y un navegador nuevos. La ejecución genera un reporte HTML y capturas en `reports/`.
+
+## Estrategia de ramas
+
+Actualmente, `main` es la única rama existente en el repositorio remoto y contiene la versión integrada del proyecto. No hay ramas remotas de desarrollo o de lanzamiento.
+
+Para los próximos cambios se recomienda trabajar en ramas separadas y fusionarlas a `main` después de ejecutar las pruebas:
+
+| Rama | Uso |
+|---|---|
+| `main` | Versión integrada y lista para probar. |
+| `feature/<nombre>` | Nuevas funcionalidades o mejoras. |
+| `fix/<nombre>` | Correcciones de errores. |
+
 ## Requisitos
 
 - [Node.js](https://nodejs.org) 18 o superior.
