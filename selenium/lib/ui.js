@@ -110,8 +110,16 @@ class UI {
   }
 
   async rowText(description) {
-    const row = await this.driver.findElement(By.xpath(this.rowXPath(description)));
-    return row.getText();
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        const row = await this.driver.findElement(By.xpath(this.rowXPath(description)));
+        return await row.getText();
+      } catch (error) {
+        if (!String(error.message || '').includes('stale element')) throw error;
+        await this.driver.sleep(50);
+      }
+    }
+    throw new Error(`La fila "${description}" dejó de estar disponible mientras se refrescaba`);
   }
 
   async rowAction(description, action) {
